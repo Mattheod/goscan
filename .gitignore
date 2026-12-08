@@ -1,0 +1,9 @@
+# binaries
+goscan
+goscan.exe
+goscan-bin
+goscan-bin.exe
+dist/
+
+# scan results
+*.json
