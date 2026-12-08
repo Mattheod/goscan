@@ -82,9 +82,12 @@ func main() {
 	elapsed := time.Since(start)
 
 	printTable(results)
-	fmt.Printf("\n%s open port(s) out of %d scanned in %s (%.0f ports/s)\n",
-		bold(fmt.Sprint(len(results))), len(ports), elapsed.Round(time.Millisecond),
-		float64(len(ports))/elapsed.Seconds())
+	fmt.Printf("\n%s open port(s) out of %d scanned in %s",
+		bold(fmt.Sprint(len(results))), len(ports), elapsed.Round(time.Millisecond))
+	if len(ports) >= 100 { // a speed is only meaningful on a real range of ports
+		fmt.Printf(" (%.0f ports/s)", float64(len(ports))/elapsed.Seconds())
+	}
+	fmt.Println()
 
 	if *jsonFile != "" {
 		if err := writeJSON(*jsonFile, *host, ips[0], results, elapsed); err != nil {

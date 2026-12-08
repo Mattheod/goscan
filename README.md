@@ -18,7 +18,7 @@
 
 I built GoScan to learn two things every security engineer uses daily:
 **how TCP connections work** and **how to do concurrent work in Go**.
-It is intentionally small (≈ 400 lines, standard library only) so that every line can be read and understood.
+It is intentionally small (under 600 commented lines, standard library only) so that every line can be read and understood.
 
 ## Features
 
@@ -48,16 +48,19 @@ Target  : 127.0.0.1 (127.0.0.1)
 Ports   : 5   Workers: 200   Timeout: 800ms
 
 PORT       STATE    SERVICE         BANNER
-52811/tcp  open     ssh             SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13
-52812/tcp  open     ftp             220 (vsFTPd 3.0.5)
-           ⚠ ftp: cleartext credentials
-52813/tcp  open     smtp            220 mail.lab.local ESMTP Postfix
-52814/tcp  open     redis           -ERR unknown command 'HEAD'
+37495/tcp  open     smtp            220 mail.lab.local ESMTP Postfix
+37547/tcp  open     redis           -ERR unknown command 'HEAD'
            ⚠ redis: often deployed without authentication
-52815/tcp  open     http            HTTP/1.0 200 OK | nginx/1.24.0
+37875/tcp  open     ftp             220 (vsFTPd 3.0.5)
+           ⚠ ftp: cleartext credentials
+39153/tcp  open     ssh             SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13
+40511/tcp  open     http            HTTP/1.0 200 OK | nginx/1.24.0
 
-5 open port(s) out of 5 scanned in 3ms (1650 ports/s)
+5 open port(s) out of 5 scanned in 802ms
 ```
+
+The lab picks random free ports, so the numbers change on every run. Notice how the
+services are recognised **from their banner**, not from the port number.
 
 Scan your own machine or a host you are allowed to test:
 
